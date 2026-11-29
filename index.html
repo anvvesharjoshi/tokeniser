@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="An interactive laboratory for tokens, token IDs and educational embedding vectors in 2D and 3D.">
+<title>TokenVerse — Inside the language of AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b14;--surface:#101522;--raised:#161d2e;--border:#263047;--text:#edf1ff;--muted:#a0abc2;--faint:#77839d;--blue:#7b8fff;--violet:#ac8bff;--cyan:#51d9e8;--green:#6de3ba;--amber:#ffc779;--glow:rgba(124,108,255,.17);--radius:18px;--sans:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65}button,textarea{font:inherit}button,a,textarea{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}::selection{background:var(--violet);color:var(--bg)}.container{width:min(1180px,calc(100% - 64px));margin:auto}.mono,code{font-family:var(--mono)}.muted{color:var(--muted)}.eyebrow{font:500 11px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--violet)}.pill{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--muted)}.dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--border);border-radius:9px;background:var(--raised);color:var(--text);padding:11px 18px;font-size:13px;font-weight:600;transition:transform .2s,border-color .2s,background .2s}.btn:hover{border-color:var(--violet);transform:translateY(-2px)}.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--bg)}.btn.small{padding:8px 12px;font-size:12px}.btn.quiet{background:transparent;color:var(--muted)}.arrow{font-size:19px;line-height:1}.topbar{position:sticky;top:0;z-index:30;background:rgba(8,11,20,.91);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:11px;font:600 21px var(--display);letter-spacing:-.7px;white-space:nowrap}.brand svg{color:var(--violet)}.brand small{font:400 10px var(--mono);letter-spacing:0;color:var(--faint);border-left:1px solid var(--border);padding-left:10px;margin-left:2px}.navlinks{display:flex;gap:22px;align-items:center}.navlinks a{font-size:12px;color:var(--muted);padding:27px 0;position:relative;white-space:nowrap}.navlinks a:hover,.navlinks a.active{color:var(--text)}.navlinks a.active:after{content:'';position:absolute;bottom:15px;left:0;right:0;height:2px;background:var(--violet)}
+.hero{padding:82px 0 52px;position:relative;overflow:hidden}.hero:before{content:'';position:absolute;pointer-events:none;width:650px;height:550px;right:-200px;top:-160px;background:radial-gradient(ellipse,var(--glow),transparent 67%)}.hero-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}.hero h1{font:500 clamp(42px,5vw,66px)/1.07 var(--display);letter-spacing:-3px;margin:22px 0}.hero h1 span{color:var(--violet)}.hero p{font-size:16px;color:var(--muted);max-width:485px;margin-bottom:29px}.actions{display:flex;gap:12px;flex-wrap:wrap}.hero-note{margin-top:25px;display:flex;align-items:center;gap:8px;color:var(--faint);font:11px var(--mono)}.hero-visual{height:360px;position:relative;border:1px solid var(--border);border-radius:var(--radius);background:radial-gradient(ellipse at 50% 50%,var(--glow),transparent 70%),linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:auto,35px 35px,35px 35px;overflow:hidden}.hero-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--surface),transparent 40%,transparent 80%,var(--surface));pointer-events:none}.visual-label{position:absolute;top:20px;left:22px;color:var(--muted);font:10px var(--mono);letter-spacing:1.5px;z-index:2}.orbital{width:270px;height:270px;position:absolute;top:51px;left:50%;transform:translateX(-50%)}.orbital svg{overflow:visible;width:100%;height:100%}.orbit{transform-origin:center;animation:orbit 50s linear infinite}.orbit.reverse{animation-direction:reverse;animation-duration:65s}.floating-label{position:absolute;z-index:3;border:1px solid var(--border);border-radius:7px;background:var(--surface);box-shadow:0 12px 30px var(--bg);padding:9px 13px;font:12px var(--mono)}.floating-label b{color:var(--cyan);font-weight:400}.fl-1{top:83px;left:24px}.fl-2{right:18px;bottom:82px}.fl-3{bottom:26px;left:35px;color:var(--violet)}.visual-bottom{position:absolute;right:20px;top:20px;font:10px var(--mono);color:var(--cyan);z-index:3}.pipeline{margin-top:57px;border:1px solid var(--border);border-radius:var(--radius);padding:23px 26px;background:var(--surface)}.panel-label{font:10px var(--mono);letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.pipeline-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:22px}.pipeline-flow{display:flex;gap:15px;align-items:center}.pipeline-step{flex:1;padding:10px 9px;border-radius:9px;transition:background .2s}.pipeline-step:hover{background:var(--raised)}.pipeline-step small{font:10px var(--mono);color:var(--faint)}.pipeline-step strong{display:block;font:500 14px var(--display);margin:4px 0}.pipeline-step code{display:block;font-size:10px;color:var(--violet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}.flow-arrow{color:var(--faint);font-size:18px}.section{padding:54px 0 22px;scroll-margin-top:15px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:25px}.section-head h2{font:500 31px/1.2 var(--display);letter-spacing:-1px;margin:10px 0}.section-head p{margin:0;color:var(--muted);font-size:14px;max-width:690px}.section-number{font:12px var(--mono);color:var(--violet)}.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}.card-head{display:flex;justify-content:space-between;align-items:center;padding:19px 24px;border-bottom:1px solid var(--border);gap:15px;flex-wrap:wrap}.card-head h3{font:500 14px var(--display);margin:0}.samples{display:flex;gap:7px;flex-wrap:wrap}.sample{font-size:11px;background:var(--raised);border:1px solid var(--border);border-radius:6px;color:var(--muted);padding:6px 11px}.sample:hover{border-color:var(--violet);color:var(--text)}.input-body{padding:22px 24px 12px}.input-label{display:block;font:10px var(--mono);color:var(--faint);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}textarea{width:100%;min-height:100px;resize:vertical;border:0;background:transparent;color:var(--text);font-size:19px;line-height:1.7;padding:0;outline-offset:8px}textarea::placeholder{color:var(--faint)}.input-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 24px 22px}.stats{display:flex;gap:21px;font-size:11px;color:var(--muted)}.stats b{display:block;color:var(--text);font:500 19px var(--mono);margin-bottom:2px}.status{font-size:11px;color:var(--muted);min-height:22px;padding:0 24px 15px}.token-output{margin-top:17px}.tokens{display:flex;gap:9px;flex-wrap:wrap;min-height:100px;padding:23px}.token-chip{position:relative;display:flex;align-items:center;gap:15px;flex-direction:column;min-width:62px;background:var(--raised);border:1px solid var(--border);border-top:2px solid var(--token-color,var(--blue));border-radius:8px;padding:11px 14px;color:var(--text);animation:appear .3s both;transition:transform .2s,border-color .2s}.token-chip:hover{transform:translateY(-3px)}.token-chip .word{font:500 15px var(--mono)}.token-chip .meta{font:9px var(--mono);color:var(--muted)}.selected{border-color:var(--violet)!important;background:var(--glow)!important;box-shadow:inset 0 0 0 1px var(--violet)}.legend{display:flex;gap:17px;flex-wrap:wrap;font-size:10px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}.legend i{height:5px;width:5px;display:block;border-radius:50%;background:var(--lc)}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px;width:100%;margin:auto}.table-wrap{max-height:450px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{font:10px var(--mono);letter-spacing:.4px;text-transform:uppercase;color:var(--faint);padding:13px 24px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:1}td{padding:13px 24px;border-bottom:1px solid var(--border)}tbody tr:last-child td{border-bottom:0}tbody tr{transition:background .2s}tbody tr:hover{background:var(--raised)}.table-token{background:transparent;border:0;color:var(--text);font:500 13px var(--mono);padding:4px 0;text-align:left}.type{font-size:10px;white-space:nowrap;color:var(--token-color)}.count{font:11px var(--mono);color:var(--muted)}.id{font:11px var(--mono);color:var(--cyan)}.badges{display:flex;gap:8px}.explanation{padding:18px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}.explanation code{color:var(--violet)}.dimension-guide{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:19px}.dimension{border-left:2px solid var(--dim);padding:3px 15px}.dimension b{display:block;font:500 12px var(--mono);color:var(--dim);margin-bottom:7px}.dimension p{font-size:11px;color:var(--muted);margin:0}.embedding-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-height:530px;overflow:auto;padding:2px}.embed-card{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px;text-align:left;color:var(--text);transition:border-color .2s}.embed-card:hover{border-color:var(--violet)}.embed-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px;min-width:0}.embed-title strong{font:500 13px var(--mono);overflow-wrap:anywhere}.embed-title small{font:10px var(--mono);color:var(--faint)}.vector-row{display:grid;grid-template-columns:16px 1fr 40px;align-items:center;gap:9px;font:10px var(--mono);margin:8px 0;color:var(--muted)}.track{position:relative;height:5px;background:var(--raised);border-radius:3px}.track:before{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;content:'';background:var(--border)}.bar{height:5px;border-radius:3px;background:var(--dim);position:absolute}.vector-string{font:9px var(--mono);color:var(--faint);margin-top:15px}.workspace-grid{display:grid;grid-template-columns:1fr 285px}.space{min-width:0;position:relative;height:470px;background:var(--bg)}#three-host{width:100%;height:100%}#three-host canvas{display:block;touch-action:none}.space-tag{position:absolute;top:17px;left:18px;pointer-events:none}.space-help{position:absolute;bottom:17px;left:19px;font:10px var(--mono);color:var(--muted);pointer-events:none}.inspector{border-left:1px solid var(--border);padding:25px 23px;background:var(--surface)}.inspector h4{font:500 25px var(--display);margin:23px 0 4px;overflow-wrap:anywhere}.inspector .coordinate{display:flex;justify-content:space-between;border-bottom:1px solid var(--border);font:12px var(--mono);padding:10px 0;color:var(--muted)}.inspector .coordinate b{color:var(--text);font-weight:400}.vector-full{font:11px/1.8 var(--mono);color:var(--violet);padding:12px;background:var(--bg);border-radius:8px;overflow-wrap:anywhere;margin-top:10px}.inspector-note{font-size:11px;color:var(--faint);margin-top:20px}.scatter-wrap{height:420px;padding:25px 20px}.plot-note{font:11px var(--mono);color:var(--faint);padding:0 24px 20px}.notice{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:15px 19px;margin:22px 0;color:var(--muted);font-size:12px}.notice strong{color:var(--cyan);font-weight:500}.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.concept{padding:25px}.concept .concept-mark{font:500 20px var(--mono);color:var(--violet);margin-bottom:22px}.concept h3{font:500 18px var(--display);margin:0 0 10px}.concept p{font-size:12px;color:var(--muted);margin:0 0 17px}.formula{padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:7px;font:11px/1.9 var(--mono);color:var(--cyan);overflow-wrap:anywhere}.workflow-note{padding:25px;margin-top:15px}.workflow-note h3{font:500 17px var(--display);margin:0 0 8px}.workflow-note p{font-size:12px;color:var(--muted);margin:10px 0 0}.workflow-formula{font:12px/2.3 var(--mono);color:var(--violet);margin-top:15px}.footer{border-top:1px solid var(--border);padding:27px 0;margin-top:68px}.footer .container{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer p{font:10px var(--mono);color:var(--faint);margin:0}.error{color:var(--amber);font-size:12px;padding:25px}.skip{position:fixed;top:-100px;left:20px;padding:12px;background:var(--blue);color:var(--bg);z-index:100}.skip:focus{top:10px}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1400px){.hero{padding-top:95px}.hero-layout{gap:80px}}@media(max-width:1050px){.brand small{display:none}.navlinks{gap:15px}.navlinks a{font-size:11px}.hero-layout{gap:30px}.hero h1{font-size:52px}.hero-visual{height:340px}.embedding-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:780px){.container{width:calc(100% - 36px)}.nav{align-items:flex-start;flex-direction:column;gap:3px;padding-top:16px}.navlinks{width:100%;overflow-x:auto;gap:24px}.navlinks a{padding:13px 0 16px}.navlinks a.active:after{bottom:6px}.brand{font-size:19px}.brand small{display:block}.hero{padding-top:40px}.hero-layout{grid-template-columns:1fr;gap:35px}.hero h1{font-size:53px}.hero p{font-size:15px}.hero-visual{height:320px}.pipeline{margin-top:32px;padding:21px 15px}.pipeline-flow{flex-wrap:wrap;gap:6px}.pipeline-step{min-width:90px}.pipeline-step code{max-width:110px}.flow-arrow{font-size:12px}.section{padding-top:36px}.section-head{align-items:flex-start;flex-direction:column;gap:12px}.section-head h2{font-size:27px}.card-head{padding:17px}.input-body{padding:20px 18px 10px}.input-footer{padding:14px 18px 18px;flex-wrap:wrap}.stats{gap:20px}.input-footer .actions{margin-left:auto}.tokens{padding:18px}.dimension-guide{grid-template-columns:repeat(2,1fr);gap:20px}.workspace-grid{grid-template-columns:1fr}.space{height:400px}.inspector{border-left:0;border-top:1px solid var(--border)}.inspector h4{margin-top:13px}.inspector .coordinates{display:flex;gap:25px}.inspector .coordinate{flex:1}.concepts{grid-template-columns:1fr}.concept{padding:22px}.concept .concept-mark{margin-bottom:13px}.footer .container{align-items:flex-start;flex-direction:column}.scatter-wrap{height:350px;padding:20px 10px}th,td{padding:12px 17px}.legend{gap:10px}.pipeline-title .panel-label:last-child{display:none}}@media(max-width:430px){.hero h1{font-size:44px;letter-spacing:-2px}.embedding-grid{grid-template-columns:1fr}.token-chip{padding:10px}.pipeline-step{min-width:70px;padding:8px 3px}.pipeline-step strong{font-size:11px}.pipeline-step code{font-size:8px;max-width:85px}.pipeline-step small{font-size:8px}.flow-arrow{display:none}.section-head p{font-size:13px}.space{height:340px}.legend{font-size:9px}.stats b{font-size:17px}.btn{font-size:12px;padding:10px 13px}.card-head .badges{flex-wrap:wrap}.hero-visual{height:300px}.orbital{top:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tokenizer">Skip to playground</a>
+<header class="topbar"><div class="container nav"><a href="#home" class="brand" aria-label="TokenVerse home"><svg width="30" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z" stroke="currentColor" stroke-width="1.7"/><path d="m3 9.5 13 7.7 13-7.7M16 17v13M9.5 6l13 7.5v13" stroke="currentColor" stroke-width="1.3"/></svg>tokenverse<small>LANGUAGE LAB</small></a><nav class="navlinks" aria-label="Main navigation"><a href="#home" class="active">Overview</a><a href="#tokenizer">Tokenizer</a><a href="#token-ids">Token IDs</a><a href="#embeddings">Embeddings</a><a href="#workspace3d">3D Space</a><a href="#plot2d">2D Plot</a><a href="#concepts">Concepts ↗</a></nav></div></header>
+<main>
+<section class="hero" id="home"><div class="container">
+<div class="hero-layout"><div><span class="pill"><span class="dot"></span> AN INTERACTIVE NLP EXPLORER</span><h1>Words to numbers.<br>Numbers to<br><span>new dimensions.</span></h1><p>Step inside the language of AI. Turn your text into tokens, trace their IDs, and explore their vectors in an interactive embedding space.</p><div class="actions"><a href="#tokenizer" class="btn primary">Start Exploring <span class="arrow">↗</span></a><a href="#workspace3d" class="btn">Explore 3D Space <span class="arrow">→</span></a></div><div class="hero-note"><span class="dot"></span> Educational simulation · No pretrained model</div></div>
+<div class="hero-visual" role="img" aria-label="Illustration of a token becoming a point in a three-dimensional vector space"><div class="visual-label">THE SHAPE OF LANGUAGE</div><div class="visual-bottom">x · y · z · w</div><div class="orbital"><svg viewBox="0 0 280 280" fill="none"><g stroke="#293452"><ellipse cx="140" cy="140" rx="118" ry="50" transform="rotate(-28 140 140)"/><ellipse cx="140" cy="140" rx="118" ry="50" transform="rotate(35 140 140)"/><ellipse cx="140" cy="140" rx="118" ry="50" transform="rotate(90 140 140)"/><circle cx="140" cy="140" r="104" stroke-dasharray="3 7"/></g><path d="M35 215 140 140 238 195M140 140V33" stroke="#586387" stroke-dasharray="4 5"/><circle cx="140" cy="140" r="37" fill="#181e38" stroke="#7b8fff"/><circle cx="140" cy="140" r="22" fill="#282c52" stroke="#ac8bff"/><path d="m130 134 10-6 10 6v12l-10 6-10-6v-12Z" stroke="#c5b5ff" stroke-width="1.5"/><g class="orbit"><circle cx="53" cy="73" r="7" fill="#51d9e8"/><circle cx="231" cy="200" r="5" fill="#ac8bff"/><circle cx="73" cy="226" r="4" fill="#7b8fff"/></g><g class="orbit reverse"><circle cx="215" cy="72" r="5" fill="#ac8bff"/><circle cx="38" cy="171" r="4" fill="#7b8fff"/></g><text x="140" y="24" fill="#51d9e8" font-size="11" font-family="monospace">Y</text><text x="244" y="202" fill="#ac8bff" font-size="11" font-family="monospace">X</text><text x="20" y="224" fill="#7b8fff" font-size="11" font-family="monospace">Z</text></svg></div><div class="floating-label fl-1">“intelligence” <b>→</b> token</div><div class="floating-label fl-2"><b>[</b> 0.42, −0.18, 0.76, 0.31 <b>]</b></div><div class="floating-label fl-3">text → tokens → vectors</div></div></div>
+<div class="pipeline"><div class="pipeline-title"><span class="panel-label">The end-to-end NLP pipeline</span><span class="panel-label">From human language to machine input</span></div><div class="pipeline-flow"><a href="#tokenizer" class="pipeline-step"><small>01 / INPUT</small><strong>Raw text</strong><code>“AI understands text.”</code></a><span class="flow-arrow">→</span><a href="#tokenizer" class="pipeline-step"><small>02 / SPLIT</small><strong>Tokens</strong><code>[AI] [understands] [text] [.]</code></a><span class="flow-arrow">→</span><a href="#token-ids" class="pipeline-step"><small>03 / MAP</small><strong>Token IDs</strong><code>Integer vocabulary keys</code></a><span class="flow-arrow">→</span><a href="#embeddings" class="pipeline-step"><small>04 / REPRESENT</small><strong>Embeddings</strong><code>[x, y, z, w]</code></a><span class="flow-arrow">→</span><a href="#workspace3d" class="pipeline-step"><small>05 / EXPLORE</small><strong>Vector space</strong><code>Numbers become coordinates</code></a></div></div>
+</div></section>
+<section class="section container" id="tokenizer"><div class="section-head"><div><span class="section-number">01 / THE INPUT LAYER</span><h2>Tokenizer playground</h2><p>Every journey starts with a sentence. See the pieces a simple tokenizer creates.</p></div><span class="pill">RULE-BASED TOKENIZER</span></div>
+<div class="card"><div class="card-head"><h3>Your text, deconstructed.</h3><div class="samples" aria-label="Sample sentences"><button class="sample" data-sample="0">01 · Artificial intelligence</button><button class="sample" data-sample="1">02 · The quick brown fox</button><button class="sample" data-sample="2">03 · Attention is all you need</button></div></div><div class="input-body"><label for="text-input" class="input-label">Enter a sentence</label><textarea id="text-input" spellcheck="false" placeholder="Type something to explore…"></textarea></div><div class="input-footer"><div class="stats"><span><b id="char-count">0</b>characters</span><span><b id="word-count">0</b>words</span><span><b id="token-count">0</b>generated tokens</span></div><div class="actions"><button id="clear" class="btn quiet">Clear</button><button id="tokenize" class="btn primary">Tokenize Text <span class="arrow">→</span></button></div></div><div id="input-status" class="status" role="status" aria-live="polite"></div></div>
+<div class="card token-output"><div class="card-head"><h3>Token generation <span class="muted" id="generation-count"></span></h3><div class="legend"><span><i style="--lc:var(--blue)"></i>Word</span><span><i style="--lc:var(--cyan)"></i>Capitalized</span><span><i style="--lc:var(--green)"></i>Number</span><span><i style="--lc:var(--amber)"></i>Punctuation / symbol</span></div></div><div id="token-chips" class="tokens" aria-label="Generated tokens"></div><div class="explanation">Select a token to follow it through the dictionary, embedding vectors, and both plots. Repeated tokens share one ID and vector.</div></div></section>
+<section class="section container" id="token-ids"><div class="section-head"><div><span class="section-number">02 / THE VOCABULARY</span><h2>A number for every token</h2><p>Token IDs are lookup keys. The number identifies a token; its size does not express meaning.</p></div></div><div class="card"><div class="card-head"><h3>Dynamic vocabulary dictionary</h3><div class="badges"><span class="pill" id="unique-count">0 unique tokens</span><span class="pill" id="total-count">0 total tokens</span></div></div><div class="table-wrap"><table><thead><tr><th scope="col">Index</th><th scope="col">Token</th><th scope="col">Token ID</th><th scope="col">Type</th><th scope="col">Occurrences</th></tr></thead><tbody id="vocabulary"></tbody></table></div><div class="explanation">This lab uses a deterministic hash dictionary with collision handling. Keys use lowercase text. <code>AI</code> and <code>ai</code> share an ID. These are educational IDs, not a pretrained model’s vocabulary.</div></div></section>
+<section class="section container" id="embeddings"><div class="section-head"><div><span class="section-number">03 / THE REPRESENTATION</span><h2>Meet your embedding vectors</h2><p>Four numbers for each unique token. Small enough to inspect, and simple enough to understand.</p></div><span class="pill">4 DIMENSIONS · SIMULATED</span></div><div class="dimension-guide"><div class="dimension" style="--dim:var(--blue)"><b>X / Word length</b><p>Length mixed with a stable hash.</p></div><div class="dimension" style="--dim:var(--cyan)"><b>Y / Letter pattern</b><p>Vowel count mixed with a stable hash.</p></div><div class="dimension" style="--dim:var(--violet)"><b>Z / ID signature</b><p>A deterministic phase from the token ID.</p></div><div class="dimension" style="--dim:var(--green)"><b>W / Hash signature</b><p>A fourth value, shown numerically.</p></div></div><div id="embedding-cards" class="embedding-grid"></div><div class="notice"><strong>A useful model, with a clear limit.</strong> These dimensions are hand-built teaching rules. Their values do not encode learned meaning or context. Real embeddings are learned from data and often have hundreds or thousands of dimensions.</div></section>
+<section class="section container" id="workspace3d"><div class="section-head"><div><span class="section-number">04 / THE SPATIAL VIEW</span><h2>Language, in another dimension.</h2><p>Rotate the space. Follow a point. Inspect the numbers behind the visualization.</p></div><span class="pill"><span class="dot"></span> THREE.JS WORKSPACE</span></div><div class="card"><div class="card-head"><h3>3D embedding workspace</h3><div class="actions"><button class="btn small" id="rotation" aria-pressed="true">Pause Rotation</button><button class="btn small" id="reset-camera">Reset Camera</button><button class="btn small quiet" id="clear-space">Clear Space</button></div></div><div class="workspace-grid"><div class="space"><div id="three-host" role="img" aria-label="Interactive 3D token embedding space. Drag to rotate, scroll to zoom, and right-drag to pan. Select tokens with the buttons in the playground for keyboard access."></div><span class="pill space-tag" id="point-count">0 points plotted</span><span class="space-help">DRAG · ROTATE &nbsp; SCROLL · ZOOM &nbsp; RIGHT-DRAG · PAN</span></div><aside class="inspector" aria-label="Selected token inspector"><span class="panel-label">Point inspector</span><div id="inspector-content"><p class="empty">Select a token or a point to inspect its vector.</p></div></aside></div></div></section>
+<section class="section container" id="plot2d"><div class="section-head"><div><span class="section-number">05 / THE PROJECTION</span><h2>A different point of view</h2><p>The same tokens, projected onto X and Y. Hover for exact values. Click to select.</p></div><span class="pill">2D SCATTER PLOT</span></div><div class="card"><div class="card-head"><h3>X × Y embedding projection</h3><span class="panel-label">One point per unique token</span></div><div class="scatter-wrap"><canvas id="scatter" aria-label="2D embedding scatter plot of X and Y coordinates" role="img"></canvas></div><div class="plot-note" id="plot-note">Coordinates use the original vector values, from −1 to +1.</div></div></section>
+<section class="section container" id="concepts"><div class="section-head"><div><span class="section-number">06 / UNDER THE SURFACE</span><h2>Small pieces. Bigger ideas.</h2><p>A few concepts to connect what you see with how language models work.</p></div></div><div class="concepts"><article class="card concept"><div class="concept-mark">[ t ]</div><h3>What is tokenization?</h3><p>Tokenization splits text into smaller units called tokens. A token can be a word, part of a word, a character, or punctuation. This lab keeps words and contractions together and separates punctuation. Many LLMs use subword tokenizers instead.</p><div class="formula">“Hello, AI!”<br>↓<br>[Hello] [,] [AI] [!]</div></article><article class="card concept"><div class="concept-mark"># id</div><h3>Why token IDs?</h3><p>A vocabulary maps each token to an integer. A model uses that ID to look up a vector in its embedding table. Repeated tokens use the same ID. The IDs themselves do not measure similarity, importance, or meaning.</p><div class="formula">token → vocabulary → ID<br>“hello” → hash(“hello”)<br>same token → same ID</div></article><article class="card concept"><div class="concept-mark">ℝⁿ</div><h3>Why embeddings?</h3><p>Neural networks operate on numbers. An embedding represents a token as a vector that a model can process. Learned vectors can capture useful patterns. This lab uses four deterministic values to make the representation visible; nearby points here need not have related meanings.</p><div class="formula">e(token) = [x, y, z, w] ∈ ℝ⁴<br>2D → [x, y]<br>3D → [x, y, z]</div></article></div><article class="card workflow-note"><h3>Putting the complete NLP workflow together</h3><div class="workflow-formula">Raw text → Tokenization → Token IDs → Embedding lookup → Model layers → Output probabilities → Decoded text</div><p>This explorer covers text, tokens, IDs, and simulated embeddings. In a real causal language model, transformer layers use the sequence and its positions to produce logits. Softmax turns logits into probabilities for the next token. A selected next-token ID can then be decoded into text.</p></article></section>
+</main><footer class="footer"><div class="container"><a class="brand" href="#home">tokenverse <small>LANGUAGE LAB</small></a><p>Explore the representation. Understand the distinction.</p><p>Educational simulation · Inspired by <a href="https://tokenverse-xi.vercel.app/">TokenVerse ↗</a></p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script>
+'use strict';
+// One application state supplies every view. No model or external API is used.
+const state = {text:'', tokens:[], vocabulary:[], selected:null, autoRotate:!matchMedia('(prefers-reduced-motion: reduce)').matches, spaceCleared:false};
+const samples = [
+  'Artificial intelligence transforms words into vectors in multidimensional space.',
+  'The quick brown fox jumps over the lazy dog. AI is fascinating!',
+  'Attention is all you need. Neural networks understand patterns, not raw words.'
+];
+const $ = id => document.getElementById(id);
+const colors = {Word:'#7b8fff', Capitalized:'#51d9e8', Number:'#6de3ba', 'Punctuation / symbol':'#ffc779'};
+const dimensionColors = ['#7b8fff','#51d9e8','#ac8bff','#6de3ba'];
+const idByKey = new Map(), keyById = new Map();
+const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let chart, scene, camera, renderer, controls, pointGroup, pointMeshes=[], glowTexture;
+
+function hashString(text) {
+  let hash = 5381;
+  for (const character of text) hash = (Math.imul(hash,33) + character.codePointAt(0)) | 0;
+  return hash >>> 0;
+}
+function tokenId(key) {
+  if (idByKey.has(key)) return idByKey.get(key);
+  let id = 1000 + hashString(key) % 8999;
+  // Probe unused IDs if two different words have the same hash bucket.
+  while (keyById.has(id) && keyById.get(id) !== key) id++;
+  keyById.set(id,key); idByKey.set(key,id);
+  return id;
+}
+function tokenType(text) {
+  if (/^\p{N}+$/u.test(text)) return 'Number';
+  if (/^[\p{P}\p{S}]+$/u.test(text)) return 'Punctuation / symbol';
+  if (/^\p{Lu}/u.test(text)) return 'Capitalized';
+  return 'Word';
+}
+// These teaching rules create stable values, not learned semantic embeddings.
+function embedding(key,id) {
+  const length = Array.from(key).length;
+  const vowels = (key.match(/[aeiou]/g)||[]).length;
+  return [
+    Math.sin(length*1.3 + hashString(key+'_x')%100*.05)*.85,
+    Math.cos(vowels*1.7 + hashString(key+'_y')%100*.05)*.85,
+    Math.sin(id%360*Math.PI/180 + hashString(key+'_z')%50*.1)*.85,
+    Math.cos(hashString(key+'_w')%100*.1)*.85
+  ].map(value => Number(value.toFixed(3)));
+}
+function splitText(text) {
+  // Keep Unicode words, contractions and numbers; separate all other symbols.
+  return text.match(/[\p{L}\p{M}\p{N}_]+(?:['’][\p{L}\p{M}\p{N}_]+)*|[^\s]/gu)||[];
+}
+function updateCounters() {
+  const text=$('text-input').value;
+  $('char-count').textContent=Array.from(text).length;
+  $('word-count').textContent=text.trim() ? text.trim().split(/\s+/u).length : 0;
+  $('token-count').textContent=state.tokens.length;
+}
+function tokenize() {
+  state.text=$('text-input').value;
+  const unique=new Map();
+  state.tokens=splitText(state.text).map((text,index) => {
+    const key=text.toLowerCase();
+    if (!unique.has(key)) {
+      const id=tokenId(key);
+      unique.set(key,{key,text,id,type:tokenType(text),vector:embedding(key,id),count:0,index:unique.size});
+    }
+    const token=unique.get(key); token.count++;
+    return {...token,text,position:index};
+  });
+  state.vocabulary=[...unique.values()];
+  state.selected=null; state.spaceCleared=false;
+  updateCounters(); renderTokens(); renderVocabulary(); renderEmbeddings(); update3D(); updateChart(); syncSelection();
+  $('input-status').textContent=state.tokens.length ? `Generated ${state.tokens.length} tokens and ${state.vocabulary.length} unique vectors. All views are synchronized.` : 'Enter a sentence or choose a sample to begin.';
+}
+function renderTokens() {
+  $('generation-count').textContent=state.tokens.length ? ` / ${state.tokens.length}` : '';
+  $('token-chips').innerHTML=state.tokens.length ? state.tokens.map((token,index) => `<button class="token-chip" data-key="${escapeHTML(token.key)}" style="--token-color:${colors[token.type]};animation-delay:${Math.min(index,15)*20}ms" aria-pressed="false" title="Select ${escapeHTML(token.text)} · ID ${token.id}"><span class="word">${escapeHTML(token.text)}</span><span class="meta">${String(index).padStart(2,'0')} &nbsp; ID ${token.id}</span></button>`).join('') : '<p class="empty">Your tokens will appear here. Enter text, then select Tokenize Text.</p>';
+}
+function renderVocabulary() {
+  $('unique-count').textContent=`${state.vocabulary.length} unique tokens`;
+  $('total-count').textContent=`${state.tokens.length} total tokens`;
+  $('vocabulary').innerHTML=state.vocabulary.length ? state.vocabulary.map(token=>`<tr data-highlight="${escapeHTML(token.key)}"><td class="count">${String(token.index).padStart(2,'0')}</td><td><button class="table-token" data-key="${escapeHTML(token.key)}" aria-pressed="false">${escapeHTML(token.text)}</button></td><td class="id">${token.id}</td><td><span class="type" style="--token-color:${colors[token.type]}">${token.type}</span></td><td class="count">${token.count} ×</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No vocabulary yet. Tokenize some text to create it.</td></tr>';
+}
+function renderEmbeddings() {
+  $('embedding-cards').innerHTML=state.vocabulary.length ? state.vocabulary.map(token=>`<button class="embed-card" data-key="${escapeHTML(token.key)}" aria-pressed="false"><span class="embed-title"><strong>${escapeHTML(token.text)}</strong><small>ID ${token.id}</small></span>${token.vector.map((value,i)=>`<span class="vector-row"><span>${'XYZW'[i]}</span><span class="track"><span class="bar" style="--dim:${dimensionColors[i]};left:${value<0 ? 50+value*50 : 50}%;width:${Math.abs(value)*50}%"></span></span><span>${value.toFixed(3)}</span></span>`).join('')}<span class="vector-string">[ ${token.vector.map(v=>v.toFixed(3)).join(', ')} ]</span></button>`).join('') : '<p class="empty">Generate tokens to explore their four-dimensional vectors.</p>';
+}
+function selectToken(key) {
+  if (!state.vocabulary.some(token=>token.key===key)) return;
+  state.selected=key; syncSelection();
+}
+function syncSelection() {
+  document.querySelectorAll('[data-key]').forEach(element=>{
+    const selected=element.dataset.key===state.selected;
+    element.classList.toggle('selected',selected); element.setAttribute('aria-pressed',String(selected));
+  });
+  document.querySelectorAll('[data-highlight]').forEach(row=>row.classList.toggle('selected',row.dataset.highlight===state.selected));
+  pointMeshes.forEach(mesh=>{
+    const selected=mesh.userData.key===state.selected;
+    mesh.scale.setScalar(selected?1.65:1); mesh.material.emissiveIntensity=selected?1.2:.5;
+  });
+  if(chart) { chart.data.datasets[0].pointRadius=state.vocabulary.map(t=>t.key===state.selected?10:6); chart.data.datasets[0].pointBorderWidth=state.vocabulary.map(t=>t.key===state.selected?3:1); chart.update('none'); }
+  const token=state.vocabulary.find(t=>t.key===state.selected);
+  $('inspector-content').innerHTML=token ? `<h4>${escapeHTML(token.text)}</h4><span class="pill">ID ${token.id} · ${token.type}</span><div class="coordinates">${token.vector.slice(0,3).map((v,i)=>`<div class="coordinate"><span style="color:${dimensionColors[i]}">${'XYZ'[i]}</span><b>${v.toFixed(3)}</b></div>`).join('')}</div><p class="panel-label" style="margin-top:25px">Complete four-dimensional vector</p><div class="vector-full">[ ${token.vector.map(v=>v.toFixed(3)).join(', ')} ]</div><p class="inspector-note">W is shown numerically. Both plots use the same unscaled vector values.</p>` : '<p class="empty">Select a token or a point to inspect its vector.</p>';
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-key]');
+  if(button) selectToken(button.dataset.key);
+});
+$('tokenize').addEventListener('click',tokenize);
+$('clear').addEventListener('click',()=>{ $('text-input').value=''; tokenize(); $('text-input').focus(); });
+$('text-input').addEventListener('input',()=>{ updateCounters(); $('input-status').textContent='Text changed. Select Tokenize Text to update the generated views.'; });
+document.querySelectorAll('[data-sample]').forEach(button=>button.addEventListener('click',()=>{ $('text-input').value=samples[Number(button.dataset.sample)]; tokenize(); }));
+
+// Chart.js displays the first two coordinates and shares selection with the lab.
+function initChart() {
+  try {
+    if (!window.Chart) throw new Error('Chart.js did not load. Check your connection and reload.');
+    chart=new Chart($('scatter'),{
+      type:'scatter',data:{datasets:[{data:[],pointRadius:6,pointHoverRadius:10,pointBorderColor:'#edf1ff'}]},
+      plugins:[{id:'tokenLabels',afterDatasetsDraw(plot){
+        const context=plot.ctx; context.save(); context.font='10px "IBM Plex Mono", monospace';
+        plot.getDatasetMeta(0).data.forEach((point,index)=>{
+          const token=state.vocabulary[index]; if(!token) return;
+          const label=token.text.length>18?token.text.slice(0,17)+'…':token.text;
+          context.fillStyle=token.key===state.selected?'#edf1ff':'#a0abc2';
+          const x=Math.min(point.x+10,plot.chartArea.right-context.measureText(label).width);
+          context.fillText(label,Math.max(plot.chartArea.left,x),Math.max(plot.chartArea.top+10,point.y-9));
+        }); context.restore();
+      }}],
+      options:{responsive:true,maintainAspectRatio:false,animation:false,
+        onClick(event,elements){if(elements.length) selectToken(state.vocabulary[elements[0].index].key);},
+        plugins:{legend:{display:false},tooltip:{displayColors:false,backgroundColor:'#161d2e',titleColor:'#edf1ff',bodyColor:'#a0abc2',padding:12,callbacks:{title(items){return items[0].raw.text;},label(context){const p=context.raw;return [`Token ID: ${p.id}`,`X: ${p.x.toFixed(3)}  ·  Y: ${p.y.toFixed(3)}`];}}}},
+        scales:{x:{min:-1.1,max:1.1,title:{display:true,text:'X / Word length',color:'#7b8fff'},grid:{color:'#20283a'},ticks:{color:'#77839d',maxTicksLimit:7}},y:{min:-1.1,max:1.1,title:{display:true,text:'Y / Letter pattern',color:'#51d9e8'},grid:{color:'#20283a'},ticks:{color:'#77839d',maxTicksLimit:7}}}
+      }
+    });
+  } catch(error) { $('plot-note').textContent=error.message; $('plot-note').classList.add('error'); }
+}
+function updateChart() {
+  if(!chart) return;
+  chart.data.datasets[0].data=state.vocabulary.map(t=>({x:t.vector[0],y:t.vector[1],text:t.text,id:t.id}));
+  chart.data.datasets[0].backgroundColor=state.vocabulary.map(t=>colors[t.type]); chart.update('none');
+}
+
+// Three.js renders the first three coordinates. OrbitControls supplies rotation, zoom and pan.
+function labelSprite(text,color) {
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('2d');ctx.font='32px sans-serif';
+  canvas.width=Math.min(768,Math.max(70,Math.ceil(ctx.measureText(text).width)+28));canvas.height=64;
+  ctx.fillStyle='#101522';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle=color;ctx.font='32px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,canvas.width/2,32,canvas.width-20);
+  const texture=new THREE.CanvasTexture(canvas);
+  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false}));
+  sprite.scale.set(canvas.width/64*.24,.24,1); return sprite;
+}
+function init3D() {
+  try {
+    if(!window.THREE || !THREE.OrbitControls) throw new Error('Three.js did not load. Check your connection and reload.');
+    scene=new THREE.Scene();scene.background=new THREE.Color('#080b14');
+    camera=new THREE.PerspectiveCamera(45,1,.01,100);camera.position.set(3.3,2.6,3.8);
+    renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    $('three-host').appendChild(renderer.domElement);
+    controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=state.autoRotate;controls.autoRotateSpeed=.7;controls.minDistance=1.4;controls.maxDistance=12;controls.saveState();
+    scene.add(new THREE.AmbientLight('#ffffff',.8));
+    const light=new THREE.PointLight('#ac8bff',1.3);light.position.set(2,4,3);scene.add(light);
+    const grid=new THREE.GridHelper(3,20,'#414575','#20283a');grid.position.y=-1.05;scene.add(grid);
+    const endpoints=[[[1.3,0,0],[-1.1,0,0]],[[0,1.3,0],[0,-1.1,0]],[[0,0,1.3],[0,0,-1.1]]];
+    endpoints.forEach((ends,i)=>{
+      const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ends.map(p=>new THREE.Vector3(...p))),new THREE.LineBasicMaterial({color:dimensionColors[i],transparent:true,opacity:.5}));scene.add(line);
+      const label=labelSprite('XYZ'[i]+' / DIM '+(i+1),dimensionColors[i]);label.position.set(...ends[0]);label.scale.set(.48,.18,1);scene.add(label);
+    });
+    const glow=document.createElement('canvas');glow.width=64;glow.height=64;const ctx=glow.getContext('2d');const gradient=ctx.createRadialGradient(32,32,0,32,32,32);gradient.addColorStop(0,'rgba(255,255,255,.8)');gradient.addColorStop(.25,'rgba(255,255,255,.25)');gradient.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gradient;ctx.fillRect(0,0,64,64);glowTexture=new THREE.CanvasTexture(glow);
+    pointGroup=new THREE.Group();scene.add(pointGroup);
+    const resize=()=>{const width=$('three-host').clientWidth,height=$('three-host').clientHeight;if(!width||!height)return;renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe($('three-host'));resize();
+    let pointerStart=null;
+    renderer.domElement.addEventListener('pointerdown',event=>{pointerStart=[event.clientX,event.clientY];});
+    renderer.domElement.addEventListener('pointerup',event=>{
+      if(!pointerStart || Math.hypot(event.clientX-pointerStart[0],event.clientY-pointerStart[1])>5)return;
+      const rect=renderer.domElement.getBoundingClientRect();const mouse=new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);
+      const ray=new THREE.Raycaster();ray.setFromCamera(mouse,camera);const hits=ray.intersectObjects(pointMeshes);if(hits.length)selectToken(hits[0].object.userData.key);
+    });
+    let visible=false;new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{rootMargin:'100px'}).observe($('three-host'));
+    function animate(){requestAnimationFrame(animate);if(visible&&!document.hidden){controls.update();renderer.render(scene,camera);}}animate();
+  } catch(error) {
+    $('three-host').innerHTML=`<p class="error">3D workspace unavailable: ${escapeHTML(error.message)} The token dictionary, vectors and 2D view remain available.</p>`;
+    ['rotation','reset-camera','clear-space'].forEach(id=>$(id).disabled=true);
+  }
+  $('rotation').textContent=state.autoRotate?'Pause Rotation':'Resume Rotation';$('rotation').setAttribute('aria-pressed',String(state.autoRotate));
+}
+function disposePoints() {
+  if(!pointGroup)return;
+  pointGroup.children.slice().forEach(object=>{
+    object.traverse(child=>{if(child.geometry)child.geometry.dispose();if(child.material){if(child.material.map&&child.material.map!==glowTexture)child.material.map.dispose();child.material.dispose();}});
+    pointGroup.remove(object);
+  }); pointMeshes=[];
+}
+function update3D() {
+  if(!pointGroup)return;disposePoints();
+  $('point-count').textContent=`${state.spaceCleared?0:state.vocabulary.length} points plotted`;
+  if(state.spaceCleared)return;
+  state.vocabulary.forEach(token=>{
+    const color=colors[token.type],position=new THREE.Vector3(...token.vector.slice(0,3));
+    const mesh=new THREE.Mesh(new THREE.SphereGeometry(.045,20,16),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.5,roughness:.3}));mesh.position.copy(position);mesh.userData.key=token.key;pointGroup.add(mesh);pointMeshes.push(mesh);
+    const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture,color,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));glow.position.copy(position);glow.scale.set(.24,.24,1);pointGroup.add(glow);
+    const label=labelSprite(token.text,color);label.position.copy(position).add(new THREE.Vector3(0,.20,0));pointGroup.add(label);
+    const stem=new THREE.Line(new THREE.BufferGeometry().setFromPoints([position,new THREE.Vector3(position.x,-1.05,position.z)]),new THREE.LineBasicMaterial({color,transparent:true,opacity:.16}));pointGroup.add(stem);
+  });
+}
+$('rotation').addEventListener('click',()=>{
+  state.autoRotate=!state.autoRotate;if(controls)controls.autoRotate=state.autoRotate;
+  $('rotation').textContent=state.autoRotate?'Pause Rotation':'Resume Rotation';$('rotation').setAttribute('aria-pressed',String(state.autoRotate));
+});
+$('reset-camera').addEventListener('click',()=>{if(controls){const damping=controls.enableDamping;controls.enableDamping=false;controls.reset();controls.target.set(0,0,0);camera.position.set(3.3,2.6,3.8);controls.update();controls.enableDamping=damping;}});
+$('clear-space').addEventListener('click',()=>{state.spaceCleared=true;state.selected=null;update3D();syncSelection();});
+const sectionObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.navlinks a').forEach(link=>link.classList.toggle('active',link.hash==='#'+entry.target.id));}});
+},{rootMargin:'-15% 0px -65% 0px'});
+document.querySelectorAll('main > section').forEach(section=>sectionObserver.observe(section));
+initChart();init3D();$('text-input').value=samples[0];tokenize();
+</script>
+</body>
+</html>
